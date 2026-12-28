@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/AndreNijman/games-site/main/platform/game.schema.json
+# This file puts the game on games.andrenijman.com. Every setting is explained
+# at https://github.com/andrenijman-games
+name: Dots
+description: A tiny game to start from. Move your dot with the arrow keys, alone or with friends in an online room.
+author: Your Name
+genre: [Arcade, Multiplayer]
+meta: Arrow keys · alone or in online rooms
+screenshot: screenshot.png
+alt: "Dots in play: three coloured dots on a dark field, each with a player name beneath it"
+
+build:
+  checks: [npm run check]
+
+# Online play. Delete this block, src/worker and src/shared for a game without it.
+server:
+  main: src/worker/index.ts
+  rooms:
+    ROOMS: Room
+  health: /health
